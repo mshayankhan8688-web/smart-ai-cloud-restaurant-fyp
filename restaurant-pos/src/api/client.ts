@@ -1,8 +1,17 @@
-const API_BASE =
-  import.meta.env.VITE_API_URL ??
-  (import.meta.env.PROD
-    ? 'https://smart-ai-cloud-restaurant-fyp-production.up.railway.app/api'
-    : '/api');
+const RAILWAY_API =
+  'https://smart-ai-cloud-restaurant-fyp-production.up.railway.app/api';
+
+const envApiUrl = import.meta.env.VITE_API_URL as string | undefined;
+
+// In production the frontend (Vercel) and backend (Railway) live on different
+// origins, so VITE_API_URL must be an absolute URL. If it is missing or set to a
+// relative path (e.g. "/api", which Vercel would resolve to its own SPA and 405
+// the login POST), fall back to the known Railway API to avoid a broken login.
+const API_BASE = import.meta.env.PROD
+  ? envApiUrl && /^https?:\/\//i.test(envApiUrl)
+    ? envApiUrl
+    : RAILWAY_API
+  : envApiUrl ?? '/api';
 
 function getToken(): string | null {
   try {
