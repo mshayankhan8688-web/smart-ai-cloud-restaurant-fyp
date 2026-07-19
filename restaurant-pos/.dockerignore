@@ -1,0 +1,11 @@
+node_modules
+backend/node_modules
+backend/dist
+**/__pycache__
+.ai-venv
+.env
+backend/.env
+ai-backend
+dist
+*.log
+.git

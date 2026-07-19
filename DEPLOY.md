@@ -1,94 +1,69 @@
-# Deploy Guide — Vercel + Render
+# Deploy Guide — Vercel (frontend) + Railway (API)
 
-Yeh project **3 parts** ka hai:
+Yeh project **2 services** chahta hai:
 
-| Part | Technology | Deploy kahan |
-|------|------------|--------------|
-| Website (UI) | React + Vite | **Vercel** |
-| API (login, orders, POS) | Express | **Render** (ya Railway) |
-| AI Chat / Forecast | Django (optional) | Render (baad mein) |
-
-> Vercel pe sirf frontend perfectly chalta hai. Pora website (login, POS, dashboard) ke liye API bhi online hona zaroori hai.
+| Part | Kahan |
+|------|--------|
+| Website UI | **Vercel** |
+| Backend API | **Railway** |
 
 ---
 
-## Step 1 — API pehle deploy karo (Render)
+## Railway pe API (build fail fix)
 
-1. Open [https://render.com](https://render.com) → Sign up with GitHub  
-2. **New → Web Service** → select repo `smart-ai-cloud-restaurant-fyp`  
-3. Settings:
+### Settings (bahut zaroori)
 
-| Setting | Value |
-|---------|--------|
-| Root Directory | `restaurant-pos/backend` |
-| Runtime | Node |
-| Build Command | `npm install` |
-| Start Command | `npm run start` |
-| Instance | Free |
-
-4. **Environment Variables** add karo:
+1. Railway project → apni **service** → **Settings**
+2. **Root Directory** set karo:
+   ```
+   restaurant-pos
+   ```
+   (sirf `backend` mat rakho — seed data parent folder se aati hai)
+3. Builder: **Dockerfile** (`railway.toml` already set hai)
+4. **Variables** tab mein add karo:
 
 ```
 USE_MEMORY_DB=true
-PORT=10000
-CORS_ORIGIN=https://YOUR-VERCEL-URL.vercel.app
-JWT_SECRET=change-this-to-a-long-random-secret
+JWT_SECRET=change-this-long-secret
+CORS_ORIGIN=https://YOUR-VERCEL-APP.vercel.app
 ```
 
-5. Deploy → copy API URL, e.g.  
-   `https://smart-ai-restaurant-api.onrender.com`
+5. **Redeploy** / **Deploy**
 
-Health check: `https://YOUR-API.onrender.com/api/health`
+### Success check
 
----
-
-## Step 2 — Website Vercel pe deploy
-
-1. Open [https://vercel.com](https://vercel.com) → **Add New Project**  
-2. Import GitHub repo: `mshayankhan8688-web/smart-ai-cloud-restaurant-fyp`  
-3. Configure:
-
-| Setting | Value |
-|---------|--------|
-| Framework Preset | Vite |
-| Root Directory | `restaurant-pos` |
-| Build Command | `npm run build` |
-| Output Directory | `dist` |
-
-4. **Environment Variables**:
-
+Public URL open karo:
 ```
-VITE_API_URL=https://YOUR-API.onrender.com/api
+https://YOUR-RAILWAY-URL.up.railway.app/api/health
 ```
 
-> `/api` end pe zaroori hai.
-
-5. **Deploy**
-
-6. Vercel URL milne ke baad Render pe `CORS_ORIGIN` update karo usi URL se, phir Render redeploy.
+Response mein `"status":"ok"` / memory database dikhna chahiye.
 
 ---
 
-## Step 3 — Test
+## Vercel pe Website
 
-1. Vercel URL kholo  
-2. Staff Login: `admin@restaurant.com` / `1234`  
-3. POS se order try karo  
+1. Root Directory: `restaurant-pos`
+2. Framework: Vite
+3. Env var:
 
----
+```
+VITE_API_URL=https://YOUR-RAILWAY-URL.up.railway.app/api
+```
 
-## Common issues
-
-| Problem | Fix |
-|---------|-----|
-| Login fail / Cannot reach API | `VITE_API_URL` wrong — must end with `/api` |
-| CORS error | Render `CORS_ORIGIN` = exact Vercel URL (no trailing slash) |
-| Render sleep (free) | Pehli request 30–60s slow ho sakti hai |
-| AI Chat / Forecast offline | Optional Django service baad mein; core POS uske bina chalta hai |
+4. Deploy → phir Railway pe `CORS_ORIGIN` = Vercel URL update → Railway Redeploy
 
 ---
 
-## Local vs Production
+## Login
 
-- Local: `npm run dev` → http://localhost:3000  
-- Production: Vercel (UI) + Render (API)
+- Email: `admin@restaurant.com`
+- Password: `1234`
+
+---
+
+## Agar phir fail ho
+
+1. Railway → Deployments → **View logs**
+2. Screenshot / last 30 lines bhejo
+3. Confirm Root Directory = `restaurant-pos` (not repo root `./`)

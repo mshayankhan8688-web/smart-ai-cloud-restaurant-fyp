@@ -44,8 +44,8 @@ app.use('/api', apiRoutes);
 app.use(errorHandler);
 
 async function start() {
-  app.listen(PORT, () => {
-    console.log(`API server running at http://localhost:${PORT}`);
+  app.listen(PORT, '0.0.0.0', () => {
+    console.log(`API server running on 0.0.0.0:${PORT}`);
   });
 
   if (!isDevStoreMode()) {
