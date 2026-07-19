@@ -1,0 +1,5 @@
+[start]
+cmd = "npm run start"
+
+[variables]
+USE_MEMORY_DB = "true"

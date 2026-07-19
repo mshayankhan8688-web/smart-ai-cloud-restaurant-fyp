@@ -2,7 +2,7 @@ import { Router } from 'express';
 import bcrypt from 'bcryptjs';
 import { Staff } from '../models/Staff.js';
 import { devStore, isDevStoreMode, resetDevStoreStaff } from '../store/devStore.js';
-import { staffMembers } from '../../../src/data/staff.js';
+import { staffMembers } from '../seed-data/staff.js';
 import { authMiddleware, signToken } from '../middleware/auth.js';
 
 const router = Router();

@@ -1,15 +1,15 @@
-import { staffMembers } from '../../../src/data/staff.js';
-import { menuCategories, menuItems } from '../../../src/data/menu.js';
-import { sampleOrders } from '../../../src/data/orders.js';
-import { tables } from '../../../src/data/tables.js';
-import { inventoryItems } from '../../../src/data/inventory.js';
+import { staffMembers } from '../seed-data/staff.js';
+import { menuCategories, menuItems } from '../seed-data/menu.js';
+import { sampleOrders } from '../seed-data/orders.js';
+import { tables } from '../seed-data/tables.js';
+import { inventoryItems } from '../seed-data/inventory.js';
 import {
   last30DaysSales,
   revenueByCategory,
   topSellingItems,
   ordersByHour,
-} from '../../../src/data/sales.js';
-import { customerFeedback } from '../../../src/data/feedback.js';
+} from '../seed-data/sales.js';
+import { customerFeedback } from '../seed-data/feedback.js';
 
 export const devStore = {
   staff: staffMembers.map((s) => ({ ...s })),

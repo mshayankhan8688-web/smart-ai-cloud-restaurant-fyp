@@ -6,12 +6,9 @@
     "strict": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
+    "ignoreDeprecations": "6.0",
     "outDir": "dist",
-    "rootDir": ".",
-    "baseUrl": ".",
-    "paths": {
-      "@/*": ["../src/*"]
-    }
+    "rootDir": "src"
   },
-  "include": ["src/**/*", "../src/data/**/*", "../src/types/**/*"]
+  "include": ["src/**/*"]
 }
