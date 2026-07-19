@@ -35,11 +35,11 @@ export const FYP = {
     {
       title: 'ML Sales Forecasting',
       detail:
-        'Linear Regression and Random Forest models predict daily demand and revenue from historical sales. Managers see 7–14 day forecasts in Reports to plan staffing, prep, and purchasing before peak hours.',
+        'Linear Regression and Random Forest models predict daily demand and revenue from historical sales. Admins see 7–14 day forecasts in **AI Features → Sales Forecast** to plan staffing, prep, and purchasing before peak hours.',
       points: [
         'Time-series sales & order volume trends',
         'Target accuracy above 80%',
-        'Visible in Dashboard and Reports → AI Forecast',
+        'Visible in Admin → AI Features → Sales Forecast',
       ],
     },
     {
@@ -49,7 +49,7 @@ export const FYP = {
       points: [
         'Frequently bought-together patterns',
         'Supports upselling during checkout',
-        'Uses live menu and order history',
+        'Admin → AI Features → Recommendations',
       ],
     },
     {
@@ -59,17 +59,17 @@ export const FYP = {
       points: [
         'Automated review labeling',
         'Average rating & theme insights',
-        'Reports → Sentiment Analysis panel',
+        'Admin → AI Features → Sentiment',
       ],
     },
     {
       title: 'Automated Model Training',
       detail:
-        'Models refresh on restaurant historical data so forecasts and sentiment stay current as the menu and season change. AI Chat Box answers staff questions using live Pandas snapshots.',
+        'Models refresh on restaurant historical data so forecasts and sentiment stay current as the menu and season change. AI Chat Box answers admin questions using live snapshots; Waste & Revenue optimizer reduces loss.',
       points: [
         'Retrain on new sales & feedback',
-        'AI Chat Box for staff Q&A',
-        'Waste & revenue optimizer insights',
+        'AI Chat Box for admin Q&A',
+        'Admin → AI Features → Waste & Revenue',
       ],
     },
   ],
@@ -79,13 +79,13 @@ export const FYP = {
       'Smart AI Integrated Cloud_Based Restaurant Management System is a Final Year Project in Software Engineering with special focus on Artificial Intelligence and cloud-based web systems. It turns a traditional restaurant POS into an intelligent operations platform.',
     paragraphs: [
       'Beyond taking orders and printing bills, the system forecasts demand, recommends products, classifies customer sentiment, and helps reduce food waste — improving efficiency and profitability for owners and managers.',
-      'The public site demonstrates the brand and sample menu; the staff portal delivers dashboards, POS, kitchen display, inventory, menu management, and AI-powered reports with role-based access.',
+      'The public site demonstrates the brand and sample menu; the staff portal delivers dashboards, POS, kitchen display, inventory, menu management, Reports, and admin-only **AI Features** with role-based access.',
     ],
     highlights: [
       { title: 'Domain', text: 'Software Engineering · AI · Cloud Web Systems' },
       { title: 'Product', text: 'AI-Driven Restaurant Management System' },
       { title: 'Users', text: 'Owners, Managers, Cashiers, Kitchen & Servers' },
-      { title: 'Outcome', text: 'Smarter decisions, less waste, higher profit' },
+      { title: 'AI access', text: 'Admin sidebar → AI Features (4 modules)' },
     ],
   },
   requirements: [

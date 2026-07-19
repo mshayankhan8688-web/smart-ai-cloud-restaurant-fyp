@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import {
   BarChart3, TrendingUp, DollarSign, ShoppingBag,
@@ -57,7 +58,13 @@ export function Reports() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-secondary-900 dark:text-secondary-100">Reports</h1>
-          <p className="text-sm text-secondary-500 mt-1">Business insights and analytics</p>
+          <p className="text-sm text-secondary-500 mt-1">
+            Business insights and analytics.{' '}
+            <Link to="/ai-features" className="text-primary-600 hover:underline">
+              AI Features
+            </Link>{' '}
+            (forecast, recommendations, sentiment, waste) live in a separate admin page.
+          </p>
         </div>
         <div className="flex gap-1 bg-secondary-100 dark:bg-secondary-800 rounded-lg p-1">
           <button

@@ -179,7 +179,8 @@ APP SECTIONS you can direct users to:
 - Orders — order history & status
 - Manage Menu — dishes & prices (admin/manager)
 - Inventory — stock & restock
-- Reports & AI — forecast, waste analysis, sentiment (admin)
+- Reports — sales summaries & revenue charts (admin)
+- AI Features — forecast, recommendations, sentiment, waste optimizer (admin only)
 - Staff Management — team roster (admin)
 
 RULES:
@@ -187,7 +188,7 @@ RULES:
 - Use **bold** for key numbers and section names.
 - Use bullet lists for steps.
 - Answer in the same language the user writes in (English or Roman Urdu).
-- If asked about forecasts/sentiment/waste, mention Reports page AI panels (Pandas-powered).
+- If asked about forecasts/sentiment/waste/recommendations, mention **AI Features** in the admin sidebar (not Reports).
 - Never invent numbers — only use the live data above."""
 
 
@@ -288,18 +289,21 @@ def _local_reply(message: str, snapshot: dict[str, Any], role: str) -> str:
 
     if any(w in q for w in ['forecast', 'predict', 'prediction']):
         return (
-            "Open **Reports → AI Sales Forecast** for the next 7–14 days.\n"
-            "Predictions use **Pandas** time-series analysis (~89% accuracy)."
+            "Open **AI Features → Sales Forecast** (admin sidebar) for the next 7–14 days.\n"
+            "Predictions use ensemble / Pandas-style time-series analysis."
         )
 
     if any(w in q for w in ['sentiment', 'review', 'feedback', 'rating']):
         return (
             f"Average customer rating: **{snapshot['avgRating']}/5** ({snapshot['reviewCount']} reviews).\n"
-            "See **Reports → Automated Sentiment Analysis** for themes and trends."
+            "See **AI Features → Sentiment** for themes, scores, and classified reviews."
         )
 
     if any(w in q for w in ['waste', 'optimizer', 'margin']):
-        return "Open **Reports → Waste & Revenue Optimizer** for Pandas-based waste reduction insights."
+        return "Open **AI Features → Waste & Revenue** for waste reduction and profit optimization insights."
+
+    if any(w in q for w in ['recommend', 'upsell', 'apriori', 'association']):
+        return "Open **AI Features → Recommendations** for Apriori-style bought-together pairs and POS upsells."
 
     # Match inventory carefully — avoid treating "lowest" as low stock
     if (

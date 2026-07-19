@@ -43,7 +43,7 @@ function localAssistantReply(message: string, snapshot: Awaited<ReturnType<typeo
     const list = snapshot.topSelling.length
       ? snapshot.topSelling.map((n) => `• ${n}`).join('\n')
       : 'No sales data yet.';
-    return `Top selling items:\n${list}\n\nSee **Reports** for full analytics.`;
+    return `Top selling items:\n${list}\n\nSee **Reports** for sales charts, or **AI Features** for recommendation pairs.`;
   }
 
   if (/table/.test(q)) {
@@ -58,23 +58,39 @@ function localAssistantReply(message: string, snapshot: Awaited<ReturnType<typeo
     return `Open **Kitchen Display** to see active orders. It auto-refreshes every 10 seconds. Update item status as dishes are prepared and served.`;
   }
 
-  if (/report|analytics|chart/.test(q)) {
-    return 'Open **Reports** for sales summaries, revenue charts, sentiment analysis, and performance analytics. The **Dashboard** shows today\'s key stats at a glance.';
+  if (/forecast|predict|demand/.test(q)) {
+    return 'Open **AI Features → Sales Forecast** (admin sidebar) for 7–14 day revenue/order predictions, accuracy %, and AI insights.';
+  }
+
+  if (/recommend|upsell|apriori|bought together|association/.test(q)) {
+    return 'Open **AI Features → Recommendations** to see Apriori-style item pairs and POS upsell suggestions mined from order baskets.';
+  }
+
+  if (/waste|optimizer|efficiency/.test(q)) {
+    return 'Open **AI Features → Waste & Revenue** for waste risk estimates, savings potential, efficiency score, and AI action recommendations.';
+  }
+
+  if (/report|analytics|chart/.test(q) && !/forecast|sentiment|waste|recommend/.test(q)) {
+    return 'Open **Reports** for sales summaries and revenue charts. For AI modules (forecast, recommendations, sentiment, waste), open **AI Features** in the admin sidebar.';
   }
 
   if (/sentiment|review|feedback|customer.*(happy|sad|angry)|rating/.test(q)) {
-    return `Customer sentiment is analyzed **automatically** in **Reports**.\n\nAsk the reports page for ${q.includes('month') ? 'monthly' : 'weekly'} breakdown, or open Reports and check **Automated Sentiment Analysis** for scores, themes, and review trends.`;
+    return `Customer sentiment is analyzed in **AI Features → Sentiment** (admin only).\n\nOpen that page for ${q.includes('month') ? 'monthly' : 'weekly'} scores, themes, classified reviews, and recommendations.`;
   }
 
   if (/staff|employee|team/.test(q)) {
     return 'Manage staff in the **Staff** section — add members, edit roles, and view shifts. Admins and managers have access to staff management.';
   }
 
-  if (/hello|hi|hey|help/.test(q)) {
-    return `Hello! I'm **Savory AI**, your restaurant assistant. I can help with:\n• Today's revenue and orders\n• Low stock alerts\n• Menu and top sellers\n• How to use POS, Kitchen, and Reports\n\nTry asking: "What's today's revenue?" or "Any low stock items?"`;
+  if (/ai feature|ai module|artificial intelligence/.test(q)) {
+    return 'Admin sidebar → **AI Features** has four modules:\n1. Sales Forecast\n2. Recommendations\n3. Sentiment\n4. Waste & Revenue\n\nPlus this **AI Chat Box** for quick questions.';
   }
 
-  return `I'm the AI assistant for Smart AI Integrated Cloud_Based Restaurant Management System. I can help with revenue, orders, inventory, menu, POS workflow, and reports.\n\n**Quick stats:** ${formatCurrency(snapshot.todayRevenue)} revenue today, ${snapshot.todayOrders} orders, ${snapshot.lowStockItems.length} low-stock item(s).\n\nAsk me something specific, or add an OpenAI API key in \`backend/.env\` for smarter answers.`;
+  if (/hello|hi|hey|help/.test(q)) {
+    return `Hello! I'm **AI Chat Box**, your restaurant assistant. I can help with:\n• Today's revenue and orders\n• Low stock alerts\n• Menu and top sellers\n• How to use POS, Kitchen, Reports, and **AI Features**\n\nTry asking: "What's today's revenue?" or "Show sales forecast"`;
+  }
+
+  return `I'm the AI assistant for Smart AI Integrated Cloud_Based Restaurant Management System. I can help with revenue, orders, inventory, menu, POS workflow, reports, and **AI Features**.\n\n**Quick stats:** ${formatCurrency(snapshot.todayRevenue)} revenue today, ${snapshot.todayOrders} orders, ${snapshot.lowStockItems.length} low-stock item(s).\n\nAsk me something specific, or add an OpenAI API key in \`backend/.env\` for smarter answers.`;
 }
 
 async function callOpenAI(

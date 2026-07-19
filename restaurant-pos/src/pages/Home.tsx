@@ -655,8 +655,8 @@ export function Home() {
             Start Managing Smarter
           </h2>
           <p className="text-primary-100 mb-10 text-lg">
-            Sign in as Admin, Manager, or Cashier — or create an account and explore dashboards,
-            AI forecasts, and reports.
+            Sign in as Admin to open **AI Features** (forecast, recommendations, sentiment, waste) —
+            or as Manager/Cashier to explore dashboards, POS, and reports.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link

@@ -128,8 +128,8 @@ export function Login() {
               {RESTAURANT.name}
             </h1>
             <p className="text-white/80 text-lg max-w-md leading-relaxed">
-              AI-powered platform for intelligent decisions — forecasting, recommendations,
-              sentiment analysis, orders, inventory, and role-based dashboards.
+              AI-powered platform for intelligent decisions — admin **AI Features** (forecast,
+              recommendations, sentiment, waste), orders, inventory, and role-based dashboards.
             </p>
           </div>
 

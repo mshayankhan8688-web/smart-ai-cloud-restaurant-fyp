@@ -19,7 +19,7 @@ const WELCOME: Message = {
   id: 'welcome',
   role: 'assistant',
   content:
-    "Hi! I'm **AI Chat Box** — your smart restaurant assistant powered by **Google AI Studio** and **Pandas** analytics.\n\nAsk about revenue, forecasts, inventory, POS help, or customer sentiment.",
+    "Hi! I'm **AI Chat Box** — admin assistant for Smart AI Integrated Cloud_Based Restaurant Management System.\n\nAsk about revenue, **AI Features** (forecast, recommendations, sentiment, waste), inventory, or POS help.",
   source: 'assistant',
 };
 
@@ -27,7 +27,7 @@ function getQuickPrompts(role: AuthUser['role']): string[] {
   if (isAdminPanel(role)) {
     return [
       "What's today's revenue?",
-      'Show sales forecast',
+      'Open AI Features forecast',
       'Customer sentiment summary',
       'Any low stock items?',
     ];
