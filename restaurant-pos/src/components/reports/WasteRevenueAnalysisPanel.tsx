@@ -26,13 +26,18 @@ const RISK_VARIANT = {
 export function WasteRevenueAnalysisPanel({ period }: Props) {
   const [data, setData] = useState<WasteRevenueAnalysis | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     async function load() {
       setLoading(true);
+      setError(null);
       try {
         const result = await analyticsApi.getWasteRevenueAnalysis(period);
         setData(result);
+      } catch (err) {
+        setData(null);
+        setError(err instanceof Error ? err.message : 'Waste analysis failed');
       } finally {
         setLoading(false);
       }
@@ -50,7 +55,13 @@ export function WasteRevenueAnalysisPanel({ period }: Props) {
     );
   }
 
-  if (!data) return null;
+  if (error || !data) {
+    return (
+      <Card padding="md">
+        <p className="text-sm text-red-600 text-center py-8">{error ?? 'No waste/revenue data'}</p>
+      </Card>
+    );
+  }
 
   const wasteVsSavings = [
     { name: 'Current waste risk', value: data.waste.currentWasteEstimate, fill: '#ef4444' },

@@ -7,6 +7,7 @@ import staffRoutes from './staff.js';
 import inventoryRoutes from './inventory.js';
 import analyticsRoutes from './analytics.js';
 import notificationRoutes from './notifications.js';
+import chatRoutes from './chat.js';
 import { authMiddleware } from '../middleware/auth.js';
 
 const router = Router();
@@ -21,5 +22,6 @@ router.use('/staff', staffRoutes);
 router.use('/inventory', inventoryRoutes);
 router.use('/analytics', analyticsRoutes);
 router.use('/notifications', notificationRoutes);
+router.use('/chat', chatRoutes);
 
 export default router;

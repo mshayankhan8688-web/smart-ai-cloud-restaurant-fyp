@@ -29,12 +29,17 @@ const SENTIMENT_ICON = {
 export function SentimentAnalysisPanel({ period }: Props) {
   const [data, setData] = useState<SentimentAnalysisReport | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     async function load() {
       setLoading(true);
+      setError(null);
       try {
         setData(await analyticsApi.getSentimentAnalysis(period));
+      } catch (err) {
+        setData(null);
+        setError(err instanceof Error ? err.message : 'Sentiment analysis failed');
       } finally {
         setLoading(false);
       }
@@ -48,6 +53,14 @@ export function SentimentAnalysisPanel({ period }: Props) {
         <div className="flex items-center justify-center h-40">
           <Spinner size="lg" />
         </div>
+      </Card>
+    );
+  }
+
+  if (error) {
+    return (
+      <Card padding="md">
+        <p className="text-sm text-red-600 text-center py-8">{error}</p>
       </Card>
     );
   }

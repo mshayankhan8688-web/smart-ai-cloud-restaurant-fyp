@@ -1,9 +1,12 @@
 import { Router } from 'express';
 import {
-  SalesRecord, RevenueByCategory, TopSellingItem, OrdersByHour, Order, Table, Staff,
+  SalesRecord, RevenueByCategory, TopSellingItem, OrdersByHour, Order, Table, Staff, InventoryItem,
 } from '../models/index.js';
 import { devStore, isDevStoreMode } from '../store/devStore.js';
 import { serializeDocs } from '../utils/serialize.js';
+import { generateSalesForecast } from '../services/salesForecast.js';
+import { generateSentimentReport } from '../services/sentimentAnalysis.js';
+import { generateWasteRevenueAnalysis } from '../services/wasteRevenueAnalysis.js';
 
 const router = Router();
 
@@ -107,6 +110,124 @@ router.get('/reports/summary', async (req, res, next) => {
     const totalOrders = salesData.reduce((s, d) => s + (d.orders as number), 0);
     res.json({ salesData, totalRevenue, totalOrders, avgOrderValue: totalOrders > 0 ? totalRevenue / totalOrders : 0 });
   } catch (err) { next(err); }
+});
+
+router.get('/forecast', async (req, res, next) => {
+  try {
+    const days = Number(req.query.days) === 14 ? 14 : 7;
+    let history: { date: string; revenue: number; orders: number }[];
+
+    if (isDevStoreMode()) {
+      history = devStore.sales.map((s) => ({
+        date: s.date,
+        revenue: s.revenue,
+        orders: s.orders,
+      }));
+    } else {
+      const records = await SalesRecord.find().sort({ date: 1 }).limit(60);
+      history = serializeDocs<{ date: string; revenue: number; orders: number }>(records).map((s) => ({
+        date: s.date,
+        revenue: s.revenue,
+        orders: s.orders,
+      }));
+    }
+
+    if (history.length < 14) {
+      res.status(400).json({ error: 'Need at least 14 days of sales history for forecasting' });
+      return;
+    }
+
+    res.json(generateSalesForecast(history, days));
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get('/sentiment', async (req, res, next) => {
+  try {
+    const period = req.query.period === 'month' ? 'month' : 'week';
+    const source = isDevStoreMode() ? devStore.feedback : devStore.feedback;
+    res.json(generateSentimentReport(source, period));
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get('/waste-revenue', async (req, res, next) => {
+  try {
+    const period = req.query.period === 'month' ? 'month' : 'week';
+
+    if (isDevStoreMode()) {
+      res.json(
+        generateWasteRevenueAnalysis({
+          period,
+          sales: devStore.sales.map((s) => ({
+            date: s.date,
+            revenue: s.revenue,
+            orders: s.orders,
+            profit: s.profit,
+          })),
+          inventory: devStore.inventory.map((i) => ({
+            id: i.id,
+            name: i.name,
+            category: i.category,
+            unit: i.unit,
+            quantity: i.quantity,
+            minQuantity: i.minQuantity,
+            maxQuantity: i.maxQuantity,
+            costPerUnit: i.costPerUnit,
+            expiryDate: i.expiryDate,
+          })),
+          hourlyOrders: devStore.ordersByHour.map((h) => ({ hour: h.hour, orders: h.orders })),
+          categories: devStore.revenueByCategory.map((c) => ({ name: c.name, value: c.value })),
+          topItems: devStore.topSellingItems.map((t) => ({
+            name: t.name,
+            quantity: t.quantity,
+            revenue: t.revenue,
+          })),
+        })
+      );
+      return;
+    }
+
+    const [sales, inventory, hourly, categories, topItems] = await Promise.all([
+      SalesRecord.find().sort({ date: -1 }).limit(period === 'month' ? 30 : 7),
+      InventoryItem.find(),
+      OrdersByHour.find(),
+      RevenueByCategory.find(),
+      TopSellingItem.find().sort({ quantity: -1 }).limit(10),
+    ]);
+
+    res.json(
+      generateWasteRevenueAnalysis({
+        period,
+        sales: serializeDocs<{ date: string; revenue: number; orders: number; profit: number }>(sales.reverse()).map(
+          (s) => ({
+            date: s.date,
+            revenue: s.revenue,
+            orders: s.orders,
+            profit: s.profit ?? s.revenue * 0.4,
+          })
+        ),
+        inventory: serializeDocs<{
+          id: string;
+          name: string;
+          category: string;
+          unit: string;
+          quantity: number;
+          minQuantity: number;
+          maxQuantity: number;
+          costPerUnit: number;
+          expiryDate?: string;
+        }>(inventory),
+        hourlyOrders: serializeDocs<{ hour: string; orders: number }>(hourly),
+        categories: serializeDocs<{ name: string; value: number }>(categories),
+        topItems: serializeDocs<{ name: string; quantity: number; revenue: number }>(topItems),
+      })
+    );
+  } catch (err) {
+    next(err);
+  }
 });
 
 export default router;

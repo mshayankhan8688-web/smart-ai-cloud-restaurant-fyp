@@ -31,14 +31,19 @@ function InsightText({ text }: { text: string }) {
 export function SalesForecastPanel() {
   const [forecast, setForecast] = useState<SalesForecastResult | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [days, setDays] = useState<7 | 14>(7);
 
   useEffect(() => {
     async function load() {
       setLoading(true);
+      setError(null);
       try {
         const data = await analyticsApi.getForecast(days);
         setForecast(data);
+      } catch (err) {
+        setForecast(null);
+        setError(err instanceof Error ? err.message : 'Forecast failed');
       } finally {
         setLoading(false);
       }
@@ -56,7 +61,15 @@ export function SalesForecastPanel() {
     );
   }
 
-  if (!forecast) return null;
+  if (error || !forecast) {
+    return (
+      <Card padding="md">
+        <p className="text-sm text-red-600 text-center py-8">
+          {error ?? 'No forecast data'} — check API /analytics/forecast
+        </p>
+      </Card>
+    );
+  }
 
   const chartData = [
     ...forecast.historical.slice(-14).map((d) => ({
