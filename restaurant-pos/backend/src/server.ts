@@ -12,10 +12,22 @@ dotenv.config();
 const app = express();
 const PORT = Number(process.env.PORT ?? 5000);
 
-app.use(cors({ origin: process.env.CORS_ORIGIN ?? 'http://localhost:3000', credentials: true }));
-app.use(express.json());
-
 const FRONTEND_URL = process.env.CORS_ORIGIN ?? 'http://localhost:3000';
+const allowedOrigins = FRONTEND_URL.split(',').map((o) => o.trim()).filter(Boolean);
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.includes(origin) || allowedOrigins.includes('*')) {
+        callback(null, true);
+        return;
+      }
+      callback(null, allowedOrigins[0] ?? true);
+    },
+    credentials: true,
+  })
+);
+app.use(express.json());
 
 app.get('/', (_req, res) => {
   res.redirect(FRONTEND_URL);
