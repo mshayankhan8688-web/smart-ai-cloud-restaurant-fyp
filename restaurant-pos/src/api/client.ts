@@ -1,4 +1,8 @@
-const API_BASE = import.meta.env.VITE_API_URL ?? '/api';
+const API_BASE =
+  import.meta.env.VITE_API_URL ??
+  (import.meta.env.PROD
+    ? 'https://smart-ai-cloud-restaurant-fyp-production.up.railway.app/api'
+    : '/api');
 
 function getToken(): string | null {
   try {
