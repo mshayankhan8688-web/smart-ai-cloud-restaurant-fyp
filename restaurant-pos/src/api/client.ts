@@ -42,8 +42,11 @@ export async function apiRequest<T>(
       headers,
     });
   } catch {
+    const isProd = typeof window !== 'undefined' && !window.location.hostname.includes('localhost');
     throw new ApiError(
-      'Cannot reach the API server. Run "npm run dev:full" in a second terminal and ensure MongoDB is running.',
+      isProd
+        ? 'Cannot reach the API server. Check that the Railway backend is online and VITE_API_URL is set.'
+        : 'Cannot reach the API server. Run "npm run dev:full" in a second terminal and ensure MongoDB is running.',
       0
     );
   }
