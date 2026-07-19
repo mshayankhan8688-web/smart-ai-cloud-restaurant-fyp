@@ -1,0 +1,6 @@
+django>=5.0,<6
+pandas>=2.2,<3
+numpy>=1.26,<3
+PyJWT>=2.8,<3
+python-dotenv>=1.0,<2
+django-cors-headers>=4.3,<5
