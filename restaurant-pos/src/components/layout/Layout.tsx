@@ -67,7 +67,7 @@ export function Layout({ children }: LayoutProps) {
         </Suspense>
       )}
 
-      <ChatWidget />
+      {user && isAdminPanel(user.role) && <ChatWidget />}
     </div>
   );
 }

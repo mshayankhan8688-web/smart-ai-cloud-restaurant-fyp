@@ -10,6 +10,7 @@ import {
   Package,
   BarChart3,
   Settings,
+  Brain,
 } from 'lucide-react';
 
 export type UserRole = AuthUser['role'];
@@ -56,6 +57,7 @@ export const routeRoles: Record<string, UserRole[]> = {
   '/inventory': ['admin', 'manager', 'chef'],
   '/staff': ['admin'],
   '/reports': ['admin'],
+  '/ai-features': ['admin'],
   '/settings': ['admin', 'manager', 'server', 'chef', 'cashier'],
 };
 
@@ -76,7 +78,8 @@ const allNavItems: NavItem[] = [
   { to: '/manage-menu', icon: UtensilsCrossed, label: 'Manage Menu', roles: ['admin', 'manager'] },
   { to: '/inventory', icon: Package, label: 'Inventory', roles: ['admin', 'manager', 'chef'] },
   { to: '/staff', icon: Users, label: 'Staff Management', roles: ['admin'] },
-  { to: '/reports', icon: BarChart3, label: 'Reports & AI', roles: ['admin'] },
+  { to: '/ai-features', icon: Brain, label: 'AI Features', roles: ['admin'] },
+  { to: '/reports', icon: BarChart3, label: 'Reports', roles: ['admin'] },
 ];
 
 const bottomNavItems: NavItem[] = [

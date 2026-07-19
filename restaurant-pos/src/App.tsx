@@ -24,6 +24,7 @@ const MenuManagement = lazy(() => import('@/pages/MenuManagement').then((m) => (
 const Inventory = lazy(() => import('@/pages/Inventory').then((m) => ({ default: m.Inventory })));
 const Staff = lazy(() => import('@/pages/Staff').then((m) => ({ default: m.Staff })));
 const Reports = lazy(() => import('@/pages/Reports').then((m) => ({ default: m.Reports })));
+const AIFeatures = lazy(() => import('@/pages/AIFeatures').then((m) => ({ default: m.AIFeatures })));
 const Settings = lazy(() => import('@/pages/Settings').then((m) => ({ default: m.Settings })));
 const NotFound = lazy(() => import('@/pages/NotFound').then((m) => ({ default: m.NotFound })));
 
@@ -89,6 +90,7 @@ function AppRoutes() {
         <Route path="/manage-menu" element={<RoleRoute path="/manage-menu"><MenuManagement /></RoleRoute>} />
         <Route path="/inventory" element={<RoleRoute path="/inventory"><Inventory /></RoleRoute>} />
         <Route path="/staff" element={<RoleRoute path="/staff"><Staff /></RoleRoute>} />
+        <Route path="/ai-features" element={<RoleRoute path="/ai-features"><AIFeatures /></RoleRoute>} />
         <Route path="/reports" element={<RoleRoute path="/reports"><Reports /></RoleRoute>} />
         <Route path="/settings" element={<RoleRoute path="/settings"><Settings /></RoleRoute>} />
       </Route>

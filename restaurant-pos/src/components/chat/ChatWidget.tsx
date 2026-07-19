@@ -94,6 +94,7 @@ export function ChatWidget() {
   const [messages, setMessages] = useState<Message[]>([WELCOME]);
   const user = useAuthStore((s) => s.user);
   const role = user?.role ?? 'server';
+  const isAdmin = Boolean(user && isAdminPanel(role));
   const quickPrompts = getQuickPrompts(role);
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -107,6 +108,10 @@ export function ChatWidget() {
       setTimeout(() => inputRef.current?.focus(), 100);
     }
   }, [open]);
+
+  if (!isAdmin) {
+    return null;
+  }
 
   const clearChat = () => {
     setMessages([WELCOME]);

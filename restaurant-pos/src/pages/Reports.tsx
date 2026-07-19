@@ -11,9 +11,6 @@ import { Spinner } from '@/components/ui/Spinner';
 import { formatCurrency } from '@/utils/formatters';
 import { analyticsApi } from '@/api';
 import type { SalesData } from '@/types';
-import { SalesForecastPanel } from '@/components/reports/SalesForecastPanel';
-import { WasteRevenueAnalysisPanel } from '@/components/reports/WasteRevenueAnalysisPanel';
-import { SentimentAnalysisPanel } from '@/components/reports/SentimentAnalysisPanel';
 
 const COLORS = ['#ef4444', '#f97316', '#eab308', '#22c55e', '#06b6d4', '#3b82f6', '#8b5cf6', '#ec4899', '#f43f5e'];
 
@@ -121,12 +118,6 @@ export function Reports() {
           </div>
         </Card>
       </div>
-
-      <WasteRevenueAnalysisPanel period={period} />
-
-      <SentimentAnalysisPanel period={period} />
-
-      <SalesForecastPanel />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card padding="md">

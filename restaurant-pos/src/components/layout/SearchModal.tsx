@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, ShoppingCart, ClipboardList, CookingPot, Menu, Package, Users, LayoutDashboard, BarChart3, ArrowRight } from 'lucide-react';
+import { Search, ShoppingCart, ClipboardList, CookingPot, Menu, Package, Users, LayoutDashboard, BarChart3, ArrowRight, Brain } from 'lucide-react';
 import { menuApi } from '@/api';
 import { useKeyboard } from '@/hooks/useKeyboard';
 import { useAuthStore } from '@/store/authStore';
@@ -19,6 +19,7 @@ const searchablePages = [
   { label: 'Menu Management', path: '/manage-menu', icon: Menu, category: 'Pages' },
   { label: 'Inventory', path: '/inventory', icon: Package, category: 'Pages' },
   { label: 'Staff', path: '/staff', icon: Users, category: 'Pages' },
+  { label: 'AI Features', path: '/ai-features', icon: Brain, category: 'Pages' },
   { label: 'Reports', path: '/reports', icon: BarChart3, category: 'Pages' },
 ];
 
