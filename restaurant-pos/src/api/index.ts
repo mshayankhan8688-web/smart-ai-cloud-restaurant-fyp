@@ -1,4 +1,5 @@
 import { apiRequest } from './client';
+export { API_BASE } from './client';
 import type {
   AuthUser,
   MenuCategory,

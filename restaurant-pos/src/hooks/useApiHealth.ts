@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { API_BASE } from '@/api/client';
 
 type ApiStatus = 'checking' | 'ready' | 'starting' | 'offline';
 
@@ -10,9 +11,12 @@ export function useApiHealth(pollMs = 3000): ApiStatus {
 
     async function check() {
       try {
-        const res = await fetch('/api/health');
+        const res = await fetch(`${API_BASE}/health`);
+        const contentType = res.headers.get('content-type') ?? '';
+        // Vercel SPA rewrites can return 200 HTML for /api/* — that is not a real API.
+        const isJson = contentType.includes('application/json');
         if (!cancelled) {
-          setStatus(res.ok ? 'ready' : 'starting');
+          setStatus(res.ok && isJson ? 'ready' : 'starting');
         }
       } catch {
         if (!cancelled) {

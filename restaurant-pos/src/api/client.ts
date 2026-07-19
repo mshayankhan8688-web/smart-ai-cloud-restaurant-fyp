@@ -7,7 +7,7 @@ const envApiUrl = import.meta.env.VITE_API_URL as string | undefined;
 // origins, so VITE_API_URL must be an absolute URL. If it is missing or set to a
 // relative path (e.g. "/api", which Vercel would resolve to its own SPA and 405
 // the login POST), fall back to the known Railway API to avoid a broken login.
-const API_BASE = import.meta.env.PROD
+export const API_BASE = import.meta.env.PROD
   ? envApiUrl && /^https?:\/\//i.test(envApiUrl)
     ? envApiUrl
     : RAILWAY_API
