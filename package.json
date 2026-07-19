@@ -1,11 +1,12 @@
 {
   "name": "fyp",
   "private": true,
-  "description": "Savory Bites FYP — run `npm run dev` then open http://localhost:3000",
+  "description": "Smart AI Integrated Cloud_Based Restaurant Management System — run `npm run dev` then open http://localhost:3000",
   "scripts": {
     "dev": "npm --prefix restaurant-pos run dev",
     "dev:core": "npm --prefix restaurant-pos run dev:core",
     "build": "npm --prefix restaurant-pos run build",
+    "start": "npm --prefix restaurant-pos/backend run start",
     "install:all": "npm --prefix restaurant-pos install && npm --prefix restaurant-pos/backend install",
     "api": "npm --prefix restaurant-pos run api",
     "ai": "npm --prefix restaurant-pos run ai",
